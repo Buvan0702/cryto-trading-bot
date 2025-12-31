@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-void: 11 14 20;
+    --color-void-lighter: 18 21 28;
+    --color-void-light: 26 30 40;
+    
+    --color-neon-cyan: 0 229 255;
+    --color-neon-violet: 124 124 255;
+    --color-neon-lime: 0 255 163;
+    
+    --color-glass: rgba(255, 255, 255, 0.06);
+  }
+  
+  body {
+    @apply bg-void text-white antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-void-lighter;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-void-light rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neon-cyan/30;
+  }
+}
+
+@layer components {
+  /* Elite glassmorphism - institutional grade */
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+  
+  .glass-light {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  
+  .glass-dark {
+    background: rgba(11, 14, 20, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+  }
+  
+  /* Glow effects - institutional grade */
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+  }
+  
+  .glow-violet {
+    box-shadow: 0 0 20px rgba(124, 124, 255, 0.3);
+  }
+  
+  .glow-lime {
+    box-shadow: 0 0 20px rgba(0, 255, 163, 0.3);
+  }
+  
+  /* Neon text glow */
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+  }
+  
+  .text-glow-violet {
+    text-shadow: 0 0 10px rgba(124, 124, 255, 0.5);
+  }
+  
+  .text-glow-lime {
+    text-shadow: 0 0 10px rgba(0, 255, 163, 0.5);
+  }
+  
+  /* Button variants - institutional grade */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-200;
+    @apply bg-gradient-to-r from-neon-cyan to-neon-violet;
+    @apply hover:shadow-neon-cyan;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-200;
+    @apply glass hover:glass-light;
+    @apply hover:shadow-glass;
+    @apply border border-neon-cyan/30 hover:border-neon-cyan/60;
+    @apply hover:shadow-neon-cyan;
+  }
+  
+  .btn-ghost {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-200;
+    @apply hover:bg-white/5;
+  }
+  
+  /* Input styles */
+  .input-glass {
+    @apply w-full px-4 py-3 rounded-xl glass;
+    @apply border border-white/10 focus:border-neon-cyan/50;
+    @apply focus:outline-none focus:ring-2 focus:ring-neon-cyan/20;
+    @apply transition-all duration-200;
+    @apply text-white placeholder:text-white/40;
+  }
+  
+  /* Card styles */
+  .card {
+    @apply glass rounded-2xl p-6;
+    @apply shadow-glass;
+    @apply transition-all duration-300;
+    @apply hover:shadow-glass hover:translate-y-[-2px];
+  }
+  
+  .card-flat {
+    @apply glass rounded-2xl p-6;
+  }
+  
+  /* Terminal style */
+  .terminal {
+    @apply font-mono text-sm;
+    @apply glass-dark rounded-xl p-4;
+    @apply border border-neon-cyan/20;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-neon-cyan via-neon-violet to-neon-lime;
+    @apply bg-clip-text text-transparent;
+  }
+  
+  /* Status indicators */
+  .status-success {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full;
+    @apply bg-success/10 text-success border border-success/30;
+  }
+  
+  .status-error {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full;
+    @apply bg-error/10 text-error border border-error/30;
+  }
+  
+  .status-pending {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full;
+    @apply bg-warning/10 text-warning border border-warning/30;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Animation utilities */
+  .animate-in {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-out {
+    animation: slideDown 0.3s ease-out;
+  }
+}
